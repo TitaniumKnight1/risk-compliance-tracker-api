@@ -1,0 +1,60 @@
+[project]
+name = "risk-compliance-tracker"
+version = "0.1.0"
+description = "Risk & Compliance Tracker API"
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.27",
+  "pydantic>=2.5",
+  "pydantic-settings>=2.1",
+  "email-validator>=2.1",
+  "python-multipart>=0.0.9",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.1",
+  "alembic>=1.13",
+  "passlib[bcrypt]>=1.7",
+  "bcrypt<4",
+  "python-jose[cryptography]>=3.3",
+  "slowapi>=0.1.9",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "requests>=2.31",
+  "httpx>=0.27",
+  "ruff>=0.1.9",
+  "black>=23.12",
+  "mypy>=1.7",
+  "pre-commit>=3.6",
+]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/api/*.py" = ["B008"]
+"app/core/deps.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["alembic*", "docker*", "tests*"]
